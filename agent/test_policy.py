@@ -1,6 +1,11 @@
 import pytest
-
-from policy import build_command, classify, has_shell_meta, needs_approval, validate_args
+from policy import (
+    build_command,
+    classify,
+    has_shell_meta,
+    needs_approval,
+    validate_args,
+)
 
 
 def test_allows_safe_create_command():
