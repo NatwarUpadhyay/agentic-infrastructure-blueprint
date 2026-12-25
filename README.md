@@ -1,5 +1,9 @@
 # Agentic Infrastructure Blueprint
 
+[![CI](https://github.com/NatwarUpadhyay/agentic-infrastructure-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/NatwarUpadhyay/agentic-infrastructure-blueprint/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](agent)
+
 A learning-level AI agent scaffolding for Cloud DevOps. Features a React Human-in-the-Loop (HITL) dashboard, Neo4j infrastructure state mapping, and safe Azure CLI execution using Model Context Protocol (MCP).
 
 ## 🧠 Architectural Mindmap
@@ -82,5 +86,28 @@ This repository is built natively for AI Code Assistants (like VS Code Copilot o
 ## Security & Guardrails
 
 - **No Hardcoded Secrets:** Strict `.env` segregation.
-- **Blast Radius Control:** Any intent carrying `delete`, `drop`, or `remove` operations triggers a forced `HITL_APPROVAL_REQUIRED` state.
-- **Sanitization:** All CLI inputs are evaluated via a secondary LLM validator step before execution.
+- **Blast Radius Control:** `agent/policy.py` checks every proposed command before it
+  can run. Destructive verbs (`delete`, `remove`, `purge`, `destroy`) return
+  `HITL_APPROVAL_REQUIRED` so the React UI can ask a human first.
+- **Sanitization:** Arguments with shell characters (`;`, `|`, `&`, `$`, backticks,
+  `>`, `<`, newlines), empty arguments, or more than 64 arguments are rejected.
+  This is a local rule check, not an LLM check.
+
+## Tests
+
+```bash
+cd agent
+pip install pytest
+pytest test_policy.py -q      # 16 tests for the command policy
+```
+
+CI runs the policy tests and `ruff check` on the two policy files.
+
+## Notes on versions
+
+`agent/requirements.txt` pins the 2023-era `langchain==0.0.315` and
+`openai==0.28.1` calls that `agent/agent.py` uses (`ChatOpenAI`, `HumanMessage`).
+The policy tests do not import those packages. If you upgrade LangChain,
+update the LLM calls in `agent/agent.py` and the prompt format together.
+The Azure CLI call is still simulated; real `subprocess` execution is commented
+out on purpose.

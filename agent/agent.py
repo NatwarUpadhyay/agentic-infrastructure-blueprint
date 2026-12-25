@@ -7,6 +7,8 @@ from langchain.chat_models import ChatOpenAI
 from langchain.schema import HumanMessage, SystemMessage
 from neo4j import GraphDatabase
 
+from policy import classify
+
 class AgenticDevOpsOrchestrator:
     def __init__(self):
         # Secure configuration utilizing .env exclusively
@@ -34,10 +36,17 @@ class AgenticDevOpsOrchestrator:
         Executes Azure CLI commands natively via subprocess, acting as the Model Context Protocol execution environment.
         Includes blast radius controls and sanitization.
         """
-        if "delete" in command_args or "remove" in command_args:
-            return {"status": "HITL_APPROVAL_REQUIRED", "message": "Destructive operation detected. Halt for human approval."}
-        
-        full_command = ["az"] + command_args + ["-o", "json"]
+        decision = classify(command_args)
+        if decision["status"] == "reject":
+            return {"status": "ERROR", "message": decision["reason"]}
+        if decision["status"] == "approve":
+            return {
+                "status": "HITL_APPROVAL_REQUIRED",
+                "message": "Destructive operation detected. Halt for human approval.",
+                "command": decision["command"],
+            }
+
+        full_command = decision["command"]
         try:
             # Simulate real execution
             # result = subprocess.run(full_command, capture_output=True, text=True, check=True)
