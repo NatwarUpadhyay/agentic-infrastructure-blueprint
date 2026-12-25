@@ -3,8 +3,8 @@ import json
 import subprocess
 from typing import Dict, Any, List
 # Pseudo-imports showcasing the orchestration framework utilizing OpenRouter API
-from langchain.chat_models import ChatOpenAI
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 from neo4j import GraphDatabase
 
 from policy import classify
@@ -84,7 +84,7 @@ class AgenticDevOpsOrchestrator:
         ]
         
         print("Streaming LLM response...")
-        response = self.llm(messages)
+        response = self.llm.invoke(messages)
         
         try:
             # Step 3: Parse and sanitize Model Context Protocol (MCP) tool input
