@@ -13,6 +13,7 @@ java-hooks/target/
 # Node
 ui/node_modules/
 ui/build/
+ui/dist/
 
 # Local secrets
 .env
