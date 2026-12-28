@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](agent)
 
-A learning-level AI agent scaffolding for Cloud DevOps. Features a React Human-in-the-Loop (HITL) dashboard, Neo4j infrastructure state mapping, and safe Azure CLI execution using Model Context Protocol (MCP).
+A learning-level AI agent scaffolding for Cloud DevOps. Features a React Human-in-the-Loop (HITL) dashboard, Neo4j infrastructure state mapping, and safe Azure CLI execution using Model Context Protocol (MCP)..
 
 ## 🧠 Architectural Mindmap
 
