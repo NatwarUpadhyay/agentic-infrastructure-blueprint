@@ -14,6 +14,6 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pytest ruff
-      - run: ruff check agent/policy.py agent/test_policy.py
-      - run: pytest test_policy.py -q
+      - run: ruff check agent/policy.py agent/approvals.py agent/audit_log.py agent/plan.py agent/policy_cli.py agent/report.py agent/test_policy.py agent/test_portfolio_features.py
+      - run: pytest test_policy.py test_portfolio_features.py -q
         working-directory: agent

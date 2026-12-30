@@ -93,15 +93,32 @@ This repository is built natively for AI Code Assistants (like VS Code Copilot o
   `>`, `<`, newlines), empty arguments, or more than 64 arguments are rejected.
   This is a local rule check, not an LLM check.
 
+## Local policy, approval, and audit modules
+
+All of this code is pure and local. It makes no cloud call and does not execute
+any command.
+
+| Module | What it adds |
+| --- | --- |
+| `agent/policy.py` | Risk label (`low` or `high`), reason details, approval flags (`--yes`, `--force`, `--no-wait`), subshell character rejection, and `classify_many` with per-status counts. |
+| `agent/approvals.py` | In-memory approval queue with single-use tokens, TTL expiry, approve/reject, and an event callback. |
+| `agent/audit_log.py` | Append-only JSONL event log with `seq` and UTC timestamp. Not tamper-proof. |
+| `agent/plan.py` | Parses an LLM JSON argument array, strips think blocks and fences, and classifies it without executing. |
+| `agent/policy_cli.py` | `python agent/policy_cli.py '["group", "list"]'`: exit 0 allow, 2 approval required, 3 reject, 4 invalid input. |
+| `agent/report.py` | Markdown approval card with status, risk, reason, and the command. |
+
+The high-level design is in [`docs/architecture.md`](docs/architecture.md).
+
 ## Tests
 
 ```bash
 cd agent
 pip install pytest
-pytest test_policy.py -q      # 20 tests for the command policy
+pytest test_policy.py test_portfolio_features.py -q   # 30 tests
 ```
 
-CI runs the policy tests and `ruff check` on the two policy files.
+CI runs these tests and `ruff check` on the policy, approval, audit, plan, CLI,
+report, and test files.
 
 ## Notes on versions
 
