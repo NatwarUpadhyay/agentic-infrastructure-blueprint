@@ -1,5 +1,4 @@
 import pytest
-
 from policy import (
     build_command,
     classify,
