@@ -98,7 +98,7 @@ This repository is built natively for AI Code Assistants (like VS Code Copilot o
 ```bash
 cd agent
 pip install pytest
-pytest test_policy.py -q      # 16 tests for the command policy
+pytest test_policy.py -q      # 20 tests for the command policy
 ```
 
 CI runs the policy tests and `ruff check` on the two policy files.

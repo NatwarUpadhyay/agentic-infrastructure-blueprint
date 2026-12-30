@@ -26,7 +26,7 @@ def has_shell_meta(value: str) -> bool:
 
 def validate_args(command_args: Any) -> tuple[bool, str]:
     """Check that the input is a bounded list of plain strings."""
-    if not isinstance(command_args, Iterable) or isinstance(command_args, (str, bytes)):
+    if not isinstance(command_args, (list, tuple)):
         return False, "command must be a list of arguments"
     args = list(command_args)
     if not args:

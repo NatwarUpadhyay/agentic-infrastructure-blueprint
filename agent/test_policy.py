@@ -1,4 +1,5 @@
 import pytest
+
 from policy import (
     build_command,
     classify,
@@ -39,6 +40,9 @@ def test_safe_read_command_is_allowed():
         ["group", "list", "`whoami`"],
         ["group", "list", "$(whoami)"],
         ["group", 123],
+        {"group": "delete"},
+        {"group", "delete"},
+        ["group", "list", "line1\nline2"],
     ],
 )
 def test_rejects_unsafe_input(bad):
@@ -51,6 +55,13 @@ def test_rejects_too_many_args():
     ok, reason = validate_args(["x"] * 65)
     assert ok is False
     assert "64" in reason
+
+
+def test_rejects_too_long_argument():
+    ok, reason = validate_args(["group", "create", "x" * 257])
+    assert ok is False
+    assert "too long" in reason
+    assert classify(["group", "create", "x" * 257])["status"] == "reject"
 
 
 def test_build_command_appends_json_output():
